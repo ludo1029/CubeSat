@@ -50,8 +50,8 @@ Two distinct mechanical architectures were developed in **Al6061-T6** (compared 
 ### 2. Design 2 — Modular Classic CubeSat Architecture *(CAD & 2D Drawings Included)*
 
 <p align="center">
-  <img src="image_c1d826.png" alt="Design 2 Assembled View" width="48%" />
-  <img src="image_c1d807.jpg" alt="Design 2 Exploded View" width="48%" />
+  <img src="54b2db45-e918-48a2-8c2e-f7b943c553f5.png" alt="Design 2 Assembled View" width="48%" />
+  <img src="1866cef0-68b8-4fbd-be84-bfa07b92a1f9.jpeg" alt="Design 2 Exploded View" width="48%" />
 </p>
 
 - **Dimensions & Mass:** `100 × 100 × 35 mm` — **217.16 g** total mass in Al6061-T6 (`73.00 g` base + `33.16 g` top cover + `16.00 g` for 4 truss side walls + `95 g` PCB & fasteners).
@@ -112,18 +112,3 @@ According to the HP-ICD launch environment specifications, loads are applied at 
 - **Internal PCB Mounting:** `4 × M3` A4-70 stainless steel screws tightened to **$0.97\text{ N·m}$**.
 - **Anti-Loosening Concept:** Thread-locking adhesive (*Loctite*) combined with self-locking nuts to withstand launch random vibrations (PSD).
 
----
-
-## 📂 Repository Contents
-
-- `README.md` — Technical overview, ICD compliance matrix, QSL calculations, and simulation summary.
-- `Design Review Presentation VF.pptx` — Full engineering presentation (requirements, material trade-offs, FEA plots, and 2D drawings).
-- `SpaceLocker_Technical_Meeting_Exercise.pdf` — Original problem statement and HP-3000 Hosted Payload ICD.
-- `freq.png` — HP-ICD modal frequency requirements table.
-- `image_c1d826.png` & `image_c1d807.jpg` — Assembled and exploded CAD views of Design 2.
-- `icd_hp3000_context.png` — HP-3000 satellite payload interface diagram.
-- `design1_monobloc_exploded.png` — Exploded CAD render of Design 1 (Monobloc).
-- `design2_2d_drawing_bom.png` — 2D manufacturing drawing and Bill of Materials for Design 2.
-- `design2_fea_von_mises.png` & `design2_fea_modal.png` — Static stress and modal FEA simulation plots.
-- `/CAD/` — Source 3D assembly and part files for **Design 2 (Modular CubeSat)**.
-```[cite: 23, 24]
