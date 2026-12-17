@@ -1,7 +1,8 @@
+Markdown
 # CubeSat 1U — Hosted Payload Enclosure (SpaceLocker Technical Case)
 
 > **Context:** Technical Design Review Exercise for **SpaceLocker** (*HP-3000 Satellite Mission*)  
-> **Scope:** Mechanical housing design, structural & modal FEA simulations (QSL, Modal, Random Vibration), fastener justification, mass optimization, and 2D manufacturing drawings[cite: 17, 20].
+> **Scope:** Mechanical housing design, structural & modal FEA simulations (QSL, Modal, Random Vibration), fastener justification, mass optimization, and 2D manufacturing drawings.
 
 ---
 
@@ -22,10 +23,13 @@ The objective of this engineering case study was to design a flight-ready **1U C
   - Host satellite interface assumed **infinitely rigid**.
 - **Environmental & Qualification Criteria:**
   - **Safety Factor (SF):** $> 1.5$.
-  - **Quasi-Static Load (QSL):** Applied at the payload Center of Mass according to:
-    $$\text{QSL} = 12g \times (\text{Total\_Mass})^{-0.15}$$
-    with an additional **$+2g$** along the rocket thrust axis ($Z$).
-  - **Minimum Natural Frequency (Modal Stiffness):** $> 250\text{ Hz}$ for hosted payload boxes with a total mass $< 0.25\text{ kg}$ ($> 180\text{ Hz}$ if $> 0.25\text{ kg}$)[cite: 17, 20, 21, 22].
+  - **Quasi-Static Load (QSL):** Applied at the payload Center of Mass according to $QSL = 12g \times (\text{Total Mass})^{-0.15}$, with an additional **$+2g$** along the rocket thrust axis ($Z$).
+  - **Minimum Natural Frequency (Modal Stiffness):** $> 250\text{ Hz}$ for hosted payload boxes with a total mass $< 0.25\text{ kg}$ ($> 180\text{ Hz}$ if $> 0.25\text{ kg}$).
+
+### Modal Frequency Requirements (HP-ICD)
+<p align="center">
+  <img src="freq.png" alt="HP-ICD Modal Frequency Requirements" width="75%" />
+</p>
 
 ---
 
@@ -62,16 +66,38 @@ Two distinct mechanical architectures were developed in **Al6061-T6** (compared 
 
 ---
 
-## 🔬 Structural & Modal Simulation Results
+## 🧮 Quasi-Static Load (QSL) Calculations & Assumptions
 
-Both designs were validated under critical launch loads ($Z$-axis QSL: **$7.43g$ / $72.91\text{ m/s}^2$** for Design 1; **$7.43g$ / $72.14\text{ m/s}^2$** for Design 2) and modal analysis:
+According to the HP-ICD launch environment specifications, loads are applied at the payload Center of Mass across three orthogonal load cases:
+
+| Load Case | Perpendicular Axis 1 [g] | Perpendicular Axis 2 [g] | Thrust Axis Z [g] |
+| :--- | :---: | :---: | :---: |
+| **1 (X)** | $\pm QSL$ | $0$ | $0$ |
+| **2 (Y)** | $0$ | $\pm QSL$ | $0$ |
+| **3 (Z)** | $0$ | $0$ | $\pm (QSL + 2)$ |
+
+### Applied Acceleration Values
+- **Design 1 — Monobloc ($196.98\text{ g}$):**
+  - **X & Y axes:** $12g \times (196.98)^{-0.15} = 5.43g = 53.29\text{ m/s}^2$
+  - **Z axis (Thrust):** $12g \times (196.98)^{-0.15} + 2g = 7.43g = 72.91\text{ m/s}^2$
+- **Design 2 — Modular ($217.16\text{ g}$):**
+  - **X & Y axes:** $12g \times (217.16)^{-0.15} = 5.35g = 52.52\text{ m/s}^2$
+  - **Z axis (Thrust):** $12g \times (217.16)^{-0.15} + 2g = 7.35g = 72.14\text{ m/s}^2$
+
+### Simulation Assumptions
+1. **Boundary Conditions:** The host satellite mechanical interface is modeled as **infinitely rigid**.
+2. **Critical Load Case:** Static FEA evaluation focuses on the **$Z$-axis QSL**, which represents the most critical launch loading direction.
+
+---
+
+## 🔬 Structural & Modal Simulation Results
 
 | Metric | ICD Requirement | Design 1 (Monobloc) | Design 2 (Modular) | Status |
 | :--- | :---: | :---: | :---: | :---: |
 | **Total Mass (Al6061-T6)** | $< 250\text{ g}$ (target) | **196.98 g** | **217.16 g** | ✅ Pass |
 | **Max Von Mises Stress / SF** | $\text{SF} > 1.5$ | $\text{SF} \approx 15$ | $8.30\text{ MPa}$ ($\text{SF} \approx 20$) | ✅ Pass |
 | **Max Deflection (QSL Z)** | — | $0.027\text{ mm}$ | $0.030\text{ mm}$ | ✅ Pass |
-| **1st Natural Frequency (Mode 1)** | $> 250\text{ Hz}$ | **487.6 Hz** | **441.9 Hz** | ✅ Pass[cite: 17, 22] |
+| **1st Natural Frequency (Mode 1)** | $> 250\text{ Hz}$ | **487.6 Hz** | **441.9 Hz** | ✅ Pass |
 
 <p align="center">
   <img src="design2_fea_von_mises.png" alt="Design 2 Static Von Mises Stress" width="48%" />
@@ -84,18 +110,20 @@ Both designs were validated under critical launch loads ($Z$-axis QSL: **$7.43g$
 
 - **External Satellite Mounting:** `4 × M5` A4-70 stainless steel bolts tightened to **$4.47\text{ N·m}$**.
 - **Internal PCB Mounting:** `4 × M3` A4-70 stainless steel screws tightened to **$0.97\text{ N·m}$**.
-- **Anti-Loosening Concept:** Thread-locking adhesive (*Loctite / frein-filet*) combined with self-locking nuts (*écrous freins*) to withstand launch random vibrations (PSD)[cite: 17].
+- **Anti-Loosening Concept:** Thread-locking adhesive (*Loctite*) combined with self-locking nuts to withstand launch random vibrations (PSD).
 
 ---
 
 ## 📂 Repository Contents
 
-- `README.md` — Technical overview, ICD compliance matrix, and simulation summary.
+- `README.md` — Technical overview, ICD compliance matrix, QSL calculations, and simulation summary.
 - `Design Review Presentation VF.pptx` — Full engineering presentation (requirements, material trade-offs, FEA plots, and 2D drawings).
 - `SpaceLocker_Technical_Meeting_Exercise.pdf` — Original problem statement and HP-3000 Hosted Payload ICD.
+- `freq.png` — HP-ICD modal frequency requirements table.
 - `image_c1d826.png` & `image_c1d807.jpg` — Assembled and exploded CAD views of Design 2.
 - `icd_hp3000_context.png` — HP-3000 satellite payload interface diagram.
 - `design1_monobloc_exploded.png` — Exploded CAD render of Design 1 (Monobloc).
 - `design2_2d_drawing_bom.png` — 2D manufacturing drawing and Bill of Materials for Design 2.
 - `design2_fea_von_mises.png` & `design2_fea_modal.png` — Static stress and modal FEA simulation plots.
-- `/CAD/` — Source 3D assembly and part files for **Design 2 (Modular CubeSat)**[cite: 17, 18, 19, 20].
+- `/CAD/` — Source 3D assembly and part files for **Design 2 (Modular CubeSat)**.
+```[cite: 23, 24]
